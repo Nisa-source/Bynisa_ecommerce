@@ -1,0 +1,46 @@
+/* assets/css/variables.css */
+
+/* TEMA DEFAULT (LIGHT MODE) - Khas Notion Premium */
+:root {
+    --bg-main: #FAFAFA;            
+    --bg-card: #FFFFFF;            
+    --bg-hover: #EFEFED;           
+    --text-main: #2C2A29;          /* Sedikit dipertegas dari sebelumnya */
+    --text-muted: #787774;         
+    --border-color: #EAE9E6;       
+    --accent-color: #191919;       /* Mengubah aksen utama menjadi hitam pekat untuk kesan premium */
+    --accent-hover: #4A4A4A;
+    --danger-color: #EB5757;       
+    --success-color: #448065;      
+    /* UPGRADE FONT: Menggunakan Plus Jakarta Sans */
+    --font-stack: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* TEMA GELAP (DARK MODE) */
+[data-theme="dark"] {
+    --bg-main: #141414;            
+    --bg-card: #1C1C1C;            
+    --bg-hover: #262626;           
+    --text-main: #F5F5F5;          
+    --text-muted: #9E9E9E;         
+    --border-color: #262626;       
+    --accent-color: #FFFFFF;       
+    --accent-hover: #E0E0E0;
+    --danger-color: #FF5C5C;       
+    --success-color: #63C197;      
+}
+
+/* Penerapan dasar font global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-stack);
+    letter-spacing: -0.2px; /* Membuat teks terlihat lebih padat profesional */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

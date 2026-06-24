@@ -1,0 +1,496 @@
+/* ==========================================================================
+   ANATOMI LAYOUT & AKSELERASI ANIMASI PREMIUM (Gaya Desain Premium)
+   ========================================================================== */
+:root {
+    --transition-lux: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-soft: 0 4px 25px rgba(0, 0, 0, 0.02);
+    --shadow-lux: 0 20px 40px rgba(0, 0, 0, 0.06);
+    --shadow-dark-lux: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Lebar Kontainer Utama Mengikuti Alur Spasing Lebar Gambar Referensi */
+.width-container {
+    width: 88%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. PERBAIKAN TOTAL NAVIGATION BAR & LOGO BLENDING MECHANISM (ANTI-COLLISION)
+   ========================================================================== */
+#main-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 2000 !important;
+    background: transparent !important;
+    padding: 32px 0 !important;
+    transition: var(--transition-lux) !important;
+    /* Memaksa browser membuat lapisan komposisi baru agar mix-blend-mode 
+       bisa menyaring background logo langsung ke gambar Hero Slider di bawahnya */
+    isolation: isolate !important; 
+}
+
+/* Keadaan Bilah Navigasi Saat Di-Scroll Kebawah */
+#main-header.scrolled {
+    padding: 16px 0 !important;
+    background: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* Memaksa Semua Komponen Berjejer Menyamping Secara Horizontal Sempurna */
+.header-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* BRAND LOGO DESIGN AREA */
+.logo-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-decoration: none !important;
+    color: #FFFFFF !important;
+}
+#main-header.scrolled .logo-brand { 
+    color: var(--text-main) !important; 
+}
+
+/* PENYARINGAN KANVAS PUTIH LOGO SECARA OTOMATIS VIA BLEND MODE CSS */
+.logo-img {
+    height: 42px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    transition: var(--transition-lux) !important;
+    
+    /* JIKA NAVBAR TRANSPARAN (DI ATAS HERO GELAP):
+       Invert(1) membalik hijab hitam jadi putih, dan kanvas putih jadi hitam.
+       Screen bertugas melenyapkan warna hitam tersebut, menyisakan hijab putih bersih transparan */
+    filter: invert(1) !important;
+    mix-blend-mode: screen !important; 
+}
+
+#main-header.scrolled .logo-img {
+    /* JIKA NAVBAR SUDAH SOLID (NAVBAR TERANG):
+       Kembalikan warna hijab menjadi hitam asli, lalu gunakan multiply untuk
+       menghapus kanvas kotak putih di atas latar belakang kertas bilah navigasi */
+    filter: none !important;
+    mix-blend-mode: multiply !important;
+}
+
+.logo-text {
+    font-weight: 800 !important;
+    font-size: 1.45rem !important;
+    letter-spacing: -0.8px !important;
+}
+
+/* Navigasi Tautan Tengah (Mengunci Baris Horizontal) */
+.nav-links {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-decoration: none !important;
+    margin: 0 18px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    position: relative !important;
+    padding: 6px 0 !important;
+    transition: var(--transition-lux) !important;
+}
+.nav-links a:hover, .nav-links a.active { 
+    color: #FFFFFF !important; 
+}
+
+#main-header.scrolled .nav-links a { 
+    color: var(--text-muted) !important; 
+}
+#main-header.scrolled .nav-links a:hover,
+#main-header.scrolled .nav-links a.active { 
+    color: var(--text-main) !important; 
+}
+
+.nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+    background: #FFFFFF !important; transition: var(--transition-lux) !important;
+}
+#main-header.scrolled .nav-links a::after { 
+    background: var(--text-main) !important; 
+}
+.nav-links a:hover::after, .nav-links a.active::after { 
+    width: 100% !important; 
+}
+
+/* Tombol Aksi Kanan (Mengunci Baris Horizontal) */
+.header-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+/* ==========================================================================
+   2. IMMERSIVE HERO SLIDER STYLES (Penyesuaian Jarak Tabrakan Teks)
+   ========================================================================== */
+.premium-hero-container {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+    background: #000000;
+}
+
+.hero-slide {
+    position: absolute;
+    top:0; left:0; width: 100%; height: 100%;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    padding-top: 90px; /* Mengunci jarak aman agar teks tidak menabrak navigasi atas */
+}
+.hero-slide::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 100%);
+    z-index: 1;
+}
+.hero-slide.active { opacity: 1; z-index: 2; }
+
+.hero-content-wrapper { position: relative; z-index: 3; color: #FFFFFF; }
+.hero-content-wrapper h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.15; margin: 20px 0; letter-spacing: -1.5px; }
+.hero-content-wrapper p { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 600px; margin-bottom: 35px; line-height: 1.6; }
+
+.hero-dots { position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
+.h-dot { width: 10px; height: 10px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: var(--transition-lux); }
+.h-dot.active { background: #FFFFFF; width: 26px; border-radius: 10px; }
+
+/* ==========================================================================
+   3. RE-POSITIONING TRENDING DOTS (Terposisi Horizontal Di Kanan Bawah)
+   ========================================================================== */
+.section-padding { padding: 80px 0; }
+
+.promo-banner-box {
+    background: var(--bg-card); border: 1px solid var(--border-color); padding: 30px;
+    border-radius: 16px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: var(--shadow-soft); margin-bottom: 40px;
+}
+
+.trending-card-slider {
+    position: relative;
+    width: 100%; background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 16px; padding: 45px 50px; box-shadow: var(--shadow-soft);
+}
+
+.trending-item-slide { display: none; align-items: center; justify-content: space-between; }
+.trending-item-slide.active { display: flex; animation: slideUpEffect 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes slideUpEffect {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.trending-slide-content { max-width: 62%; }
+.trending-slide-content h2 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.8px; margin: 12px 0; }
+.trending-slide-content p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; margin-bottom: 25px; }
+
+.trending-slide-image-frame {
+    width: 220px; height: 220px;
+    background: var(--bg-main); border-radius: 12px; 
+    overflow: hidden; border: 1px solid var(--border-color);
+}
+.trending-slide-image-frame img {
+    width: 100%; height: 100%; object-fit: cover; transition: var(--transition-lux);
+}
+.trending-item-slide:hover .trending-slide-image-frame img { transform: scale(1.06); }
+
+/* Mengunci posisi agar selalu berjajar kesamping horizontal di kanan bawah */
+.trending-dots-container {
+    position: absolute;
+    bottom: 45px;
+    right: 50px; 
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    gap: 10px; 
+    margin-top: 0; z-index: 10;
+}
+
+.t-dot {
+    width: 11px;
+    height: 11px;
+    background: var(--border-color);
+    border-radius: 50%; 
+    cursor: pointer;
+    transition: var(--transition-lux);
+}
+
+.t-dot.active {
+    background: var(--text-main);
+    width: 26px; 
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   4. ETALASE REKOMENDASI MINGGUAN (Upgrade Menggunakan Gambar Fisik)
+   ========================================================================== */
+.section-title-container { margin-bottom: 45px; }
+.section-title-container h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 6px; }
+.section-title-container p { color: var(--text-muted); font-size: 0.95rem; }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
+.product-card {
+    background: var(--bg-card); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow-soft); border: 1px solid var(--border-color);
+    transition: var(--transition-lux); position: relative;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lux); }
+[data-theme="dark"] .product-card:hover { box-shadow: var(--shadow-dark-lux); }
+
+.product-img-box {
+    width: 100%; height: 340px;
+    background: var(--bg-main); overflow: hidden;
+}
+.product-img-box img {
+    width: 100%; height: 100%; object-fit: cover; transition: var(--transition-lux);
+}
+.product-card:hover .product-img-box img { transform: scale(1.05); }
+
+.wishlist-btn {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 10; font-size: 16px;
+    color: var(--text-muted); transition: var(--transition-lux);
+}
+.wishlist-btn:hover { color: #ff5252; transform: scale(1.1); }
+
+.product-info { padding: 25px; background: var(--bg-card); }
+.product-info h4 { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+.rating-stars { font-size: 11px; color: #ffbc00; display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+.rating-stars span { color: var(--text-muted); margin-left: 4px; font-size: 0.85rem; }
+.prod-price { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 20px; }
+
+.btn-add-cart {
+    width: 100%; text-align: center; background: transparent;
+    color: var(--text-main); padding: 12px 0; border: 2px solid var(--text-main);
+    border-radius: 10px; font-weight: 700; font-size: 0.85rem; transition: var(--transition-lux);
+    display: block; cursor: pointer;
+}
+.btn-add-cart:hover { background: var(--text-main); color: var(--bg-main); }
+
+/* ==========================================================================
+   5. POP-UP AUTH GATE OVERLAY BACKGROUND (GLASSMORPHISM)
+   ========================================================================== */
+.auth-overlay-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    z-index: 2000; align-items: center; justify-content: center;
+}
+.modal-content-box {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 20px; width: 90%; max-width: 440px; padding: 35px; position: relative;
+    box-shadow: var(--shadow-lux); animation: modalPopUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalPopUp { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.close-modal-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 1.6rem; color: var(--text-muted); cursor: pointer; transition: var(--transition-lux); }
+.close-modal-btn:hover { color: var(--text-main); transform: rotate(90deg); }
+
+/* ==========================================================================
+   UPGRADE TOMBOL BUTTON PREMIUM & LUX INTERACTION
+   ========================================================================== */
+
+/* 1. Pengaturan Dasaran Tombol Header (Dark Mode & Masuk/Daftar) */
+.btn-theme-toggle, .btn-login-trigger {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    padding: 10px 22px !important;
+    border-radius: 8px !important; /* Diubah menjadi pill-shaped yang lebih modern */
+    cursor: pointer !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Khusus Tombol Masuk/Daftar saat di atas banner transparan */
+.btn-login-trigger {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #111111 !important;
+    border: none !important;
+}
+
+/* Efek Hover Tombol Atas Saat Navbar Masih Transparan */
+.btn-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-2px) !important;
+}
+.btn-login-trigger:hover {
+    background: #FFFFFF !important;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 2. Perubahan Desain Tombol Saat Navigasi Sudah Di-Scroll (Scrolled Mode) */
+#main-header.scrolled .btn-theme-toggle {
+    background: var(--bg-hover) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+#main-header.scrolled .btn-login-trigger {
+    background: var(--text-main) !important;
+    color: var(--bg-main) !important;
+    box-shadow: none !important;
+}
+#main-header.scrolled .btn-login-trigger:hover {
+    opacity: 0.9 !important;
+    box-shadow: var(--shadow-lux) !important;
+}
+
+/* ==========================================================================
+   3. DESAIN KHUSUS TOMBOL UTAMA HERO (CALL TO ACTION LUXURY)
+   ========================================================================== */
+.btn-hero-cta {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #FFFFFF !important;
+    padding: 14px 32px !important;
+    border-radius: 8px !important; /* Kotak melengkung halus ala Notion Premium */
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Efek Hover Mengisi Warna Mengalir dari Transparan ke Solid Putih */
+.btn-hero-cta:hover {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+    transform: translateY(-4px) !important;
+}
+
+/* ==========================================================================
+   MODAL TAB DISPLAY CONTROL ENGINE
+   ========================================================================== */
+.modal-tab-btn {
+    flex: 1 !important;
+    padding: 12px !important;
+    background: none !important;
+    border: none !important;
+    font-weight: 800 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    color: var(--text-muted) !important;
+    border-bottom: 2px solid transparent !important;
+    transition: var(--transition-lux) !important;
+}
+
+/* Style saat tombol tab aktif dipilih */
+.modal-tab-btn.active {
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--text-main) !important;
+}
+
+/* Keadaan awal semua panel form: Tersembunyi murni */
+.modal-tab-panel {
+    display: none !important;
+}
+
+/* Keadaan saat panel form diaktifkan oleh JavaScript */
+.modal-tab-panel.active {
+    display: block !important;
+    animation: slideUpEffect 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* ==========================================================================
+   PREMIUM USER PROFILE DROPDOWN LAYER (E-Commerce Standard)
+   ========================================================================== */
+.profile-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-profile-trigger {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(8px);
+    color: #FFFFFF !important;
+    padding: 10px 20px !important;
+    border-radius: 30px !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    cursor: pointer;
+    transition: var(--transition-lux);
+}
+#main-header.scrolled .btn-profile-trigger {
+    background: var(--bg-hover) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+/* Jendela Menu Melayang Dropdown Profil */
+.profile-dropdown-menu {
+    display: none; /* Tersembunyi di awal */
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    width: 220px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lux);
+    padding: 10px 0;
+    z-index: 2500;
+    animation: modalPopUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdown-user-header {
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 8px;
+}
+.dropdown-user-header strong { font-size: 0.9rem; color: var(--text-main); }
+.dropdown-user-header span { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+.profile-dropdown-menu a {
+    display: block;
+    padding: 10px 18px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition-lux);
+}
+.profile-dropdown-menu a:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+}
